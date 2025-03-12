@@ -1,5 +1,7 @@
 ## Adding the dependency
 
+> TODO: To be changed
+
 Add the following repo:\
 `https://dl.cloudsmith.io/public/darkpred-mods/more-hitboxes/maven/` \
 and artifact:
@@ -11,18 +13,18 @@ to your build.gradle. Available loaders are fabric, forge and common(for multi l
 To set up the hitboxes for a mob you first need to implement the correct interface and create the HitboxData.
 
 ```java
-public class Example extends Mob implements MultiPartEntity<Example> {
-    private final EntityHitboxData<Prehistoric> hitboxData = EntityHitboxDataFactory.create(this);
+public class ExampleEntity extends Mob implements MultiPartEntity<ExampleEntity> {
+    private final EntityHitboxData<ExampleEntity> hitboxData = EntityHitboxDataFactory.create(this);
 
     @Override
-    public EntityHitboxData<Prehistoric> getEntityHitboxData() {
+    public EntityHitboxData<ExampleEntity> getEntityHitboxData() {
         return hitboxData;
     }
 }
 ```
 
 To add the hitboxes, create a json file at `data/{modId}/hitboxes/{entityTypeKey}.json`. Here a hitbox can be created by
-defining the width, height and local position(bottom center). Using the [Blockbench plugin](https://github.com/DarkPred/MoreHitboxes/wiki/Blockbench-plugin) can help with this process.
+defining the width, height and local position(bottom center). Using the [Blockbench plugin](https://github.com/polvallverdu/ExtraHitboxes/wiki/Blockbench-plugin) can help with this process.
 
 ```json
 {
@@ -47,11 +49,11 @@ defining the width, height and local position(bottom center). Using the [Blockbe
 
 To attach the hitboxes to GeckoLib animations implement the GeckoLib interface instead.
 ```java
-public class GeckoLibExample extends Mob implements GeckoLibMultiPartEntity<Example> {
-    private final EntityHitboxData<Prehistoric> hitboxData = EntityHitboxDataFactory.create(this);
+public class ExampleEntity extends Mob implements GeckoLibMultiPartEntity<ExampleEntity> {
+    private final EntityHitboxData<ExampleEntity> hitboxData = EntityHitboxDataFactory.create(this);
 
     @Override
-    public EntityHitboxData<Prehistoric> getEntityHitboxData() {
+    public EntityHitboxData<ExampleEntity> getEntityHitboxData() {
         return hitboxData;
     }
 }
@@ -80,6 +82,8 @@ in the json file.
     ]
 }
 ```
+
+> TODO: Part below should be changed (it's completely wrong)
 
 For GeckoLib 3 you will also have to replicate the following code in your entity renderer:
 ```java
